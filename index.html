@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Three AI agents plan your event: Mastermind, Workhorse and Devil’s Advocate.">
+<title>Event War Room: three AI agents plan your event</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#f">Skip to the form</a>
+<main>
+<h1>Event <span>War Room</span></h1>
+<p class="sub">Tell us the event. Three AI agents plan it, argue about it, and only ship once the Devil’s Advocate runs out of complaints.</p>
+
+<form id="f" class="card">
+  <div><label for="type">Event type</label><select id="type"><option>Wedding reception</option><option>Birthday party</option><option>College tech fest</option><option>Corporate offsite</option><option>Baby shower</option><option>Product launch</option><option>Farewell party</option></select></div>
+  <div><label for="date">Date</label><input id="date" type="date" required></div>
+  <div><label for="budget">Budget (₹)</label><input id="budget" type="number" min="1000" step="500" value="150000" required></div>
+  <div><label for="guests">Guests</label><input id="guests" type="number" min="2" value="80" required></div>
+  <div><label for="notes">Special note (optional)</label><input id="notes" placeholder="outdoor, vegetarian, Chennai…"></div>
+  <button id="go" type="submit">Assemble the team</button>
+</form>
+
+<section class="agents">
+  <div class="card ag" id="a-m" style="--c:var(--m)"><h3><span aria-hidden="true">🧠</span> Mastermind</h3><p>Breaks the event into tasks and assigns them.</p><div class="st" id="s-m">Waiting</div></div>
+  <div class="card ag" id="a-w" style="--c:var(--w)"><h3><span aria-hidden="true">🛠️</span> Workhorse</h3><p>Does every step: schedule, budget, checklist.</p><div class="st" id="s-w">Waiting</div></div>
+  <div class="card ag" id="a-d" style="--c:var(--d)"><h3><span aria-hidden="true">😈</span> Devil’s Advocate</h3><p>Hunts for mistakes. Sends work back.</p><div class="st" id="s-d">Waiting</div></div>
+</section>
+
+<section class="card hide" id="logbox"><div id="log" role="log" aria-live="polite" aria-label="Agent activity log"></div></section>
+<div id="err" class="err" role="alert"></div>
+
+<section class="card stats hide" id="stats" role="status" aria-live="polite"></section>
+<section class="card chaos hide" id="chaos"><h2>🐒 Chaos Monkey</h2><div class="nt">Real events never go to plan. Throw a curveball and watch the agents re-plan and re-argue.</div>
+<div id="chaosbtns" role="group" aria-label="Curveball options"><button data-k="rain"><span aria-hidden="true">🌧️</span> Heavy rain</button><button data-k="budget"><span aria-hidden="true">💸</span> Budget −25%</button><button data-k="guests"><span aria-hidden="true">👥</span> +40% guests</button><button data-k="caterer"><span aria-hidden="true">🍽️</span> Caterer cancels</button><button data-k="venue"><span aria-hidden="true">⏰</span> Venue closes 10 PM</button></div></section>
+<section class="out hide" id="out">
+  <div class="card"><h2>📅 Schedule <span class="badge" id="b-schedule"></span></h2><ol id="schedule" class="tl" aria-label="Event schedule"></ol></div>
+  <div class="card"><h2>💰 Budget split <span class="badge" id="b-budget"></span></h2><div id="budgetv"></div></div>
+  <div class="card"><h2>✅ Checklist <span class="badge" id="b-checklist"></span></h2><div id="checklist" role="group" aria-label="Event checklist"></div></div>
+</section>
+<p id="actions" class="hide"><button class="ghost" id="dl">Download plan</button></p>
+</main>
+
+<script src="/checks.js"></script>
+<script src="/prompts.js"></script>
+<script src="/api.js"></script>
+<script src="/ui.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

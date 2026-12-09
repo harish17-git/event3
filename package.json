@@ -1,0 +1,8 @@
+{
+  "name": "event-war-room",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Multi-agent event planner: Mastermind, Workhorse, Devil's Advocate",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" }
+}
